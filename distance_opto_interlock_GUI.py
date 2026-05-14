@@ -23,7 +23,7 @@ def parse_distance_frame(data):
 
     measurements = []
     for i in range(10, FRAME_LENGTH, 15):
-        if i + 15 < len(data):
+        if i + 15 < len(data): 
             distance = (data[i + 1] << 8) | data[i]
             noise = (data[i + 3] << 8) | data[i + 2]
             peak = (
@@ -345,6 +345,7 @@ class DistanceOptoInterlockGUI:
         state_label = "ON" if laser_on else "OFF"
         for cmd in commands:
             self.send_opto_command(cmd)
+            time.sleep(0.02)
 
         self.last_laser_state = laser_on
         if reason:
