@@ -52,7 +52,7 @@ def parse_distance_frame(data):
 class DistanceOptoInterlockNetworkGUI:
     def __init__(self, root):
         self.root = root
-        self.root.title("距离-光耦激光联锁（网络发送版）")
+        self.root.title("距离-光纤激光激光联锁（网络发送版）")
         self.root.geometry("840x680")
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
 
@@ -99,7 +99,7 @@ class DistanceOptoInterlockNetworkGUI:
             row=0, column=4, padx=5, pady=5
         )
 
-        ttk.Label(serial_frame, text="光耦串口").grid(row=1, column=0, padx=5, pady=5)
+        ttk.Label(serial_frame, text="光纤激光串口").grid(row=1, column=0, padx=5, pady=5)
         self.opto_port_combo = ttk.Combobox(serial_frame, width=12)
         self.opto_port_combo.grid(row=1, column=1, sticky="ew", padx=5, pady=5)
 
@@ -187,7 +187,7 @@ class DistanceOptoInterlockNetworkGUI:
             row=1, column=0, sticky="w", padx=8, pady=6
         )
 
-        self.connection_status_var = tk.StringVar(value="距离串口：未连接 | 光耦串口：未连接")
+        self.connection_status_var = tk.StringVar(value="距离串口：未连接 | 光纤激光串口：未连接")
         ttk.Label(status_frame, textvariable=self.connection_status_var).grid(
             row=2, column=0, sticky="w", padx=8, pady=6
         )
@@ -232,18 +232,18 @@ class DistanceOptoInterlockNetworkGUI:
     def connect_opto(self):
         port = self.opto_port_combo.get().strip()
         if not port:
-            messagebox.showwarning("提示", "请选择光耦串口。")
+            messagebox.showwarning("提示", "请选择光纤激光串口。")
             return
 
         try:
             baudrate = int(self.opto_baud_var.get())
             self.close_opto()
             self.opto_ser = serial.Serial(port, baudrate, timeout=0.2)
-            self.log(f"光耦串口已连接：{port} @ {baudrate}")
+            self.log(f"光纤激光串口已连接：{port} @ {baudrate}")
             self.update_connection_status()
         except Exception as exc:
             self.opto_ser = None
-            messagebox.showerror("光耦串口错误", str(exc))
+            messagebox.showerror("光纤激光串口错误", str(exc))
             self.update_connection_status()
 
     def connect_network(self):
@@ -394,7 +394,7 @@ class DistanceOptoInterlockNetworkGUI:
             messagebox.showwarning("提示", "请先连接距离串口。")
             return
         if not self.opto_ser or not self.opto_ser.is_open:
-            messagebox.showwarning("提示", "请先连接光耦串口。")
+            messagebox.showwarning("提示", "请先连接光纤激光串口。")
             return
 
         try:
@@ -539,7 +539,7 @@ class DistanceOptoInterlockNetworkGUI:
 
     def send_opto_command(self, cmd):
         if not self.opto_ser or not self.opto_ser.is_open:
-            self.log(f"光耦串口未连接，命令跳过：{cmd}")
+            self.log(f"光纤激光串口未连接，命令跳过：{cmd}")
             return
 
         try:
@@ -547,7 +547,7 @@ class DistanceOptoInterlockNetworkGUI:
                 self.opto_ser.write((cmd + "\r\n").encode("ascii"))
             self.log(">> " + cmd)
         except Exception as exc:
-            self.log(f"光耦命令失败（{cmd}）：{exc}")
+            self.log(f"光纤激光命令失败（{cmd}）：{exc}")
 
     def disconnect_all_serial(self):
         self.stop_interlock()
@@ -568,15 +568,15 @@ class DistanceOptoInterlockNetworkGUI:
         if self.opto_ser and self.opto_ser.is_open:
             try:
                 self.opto_ser.close()
-                self.log("光耦串口已断开")
+                self.log("光纤激光串口已断开")
             except Exception as exc:
-                self.log(f"光耦串口关闭失败：{exc}")
+                self.log(f"光纤激光串口关闭失败：{exc}")
         self.opto_ser = None
 
     def update_connection_status(self):
         distance_status = "已连接" if self.distance_ser and self.distance_ser.is_open else "未连接"
         opto_status = "已连接" if self.opto_ser and self.opto_ser.is_open else "未连接"
-        self.connection_status_var.set(f"距离串口：{distance_status} | 光耦串口：{opto_status}")
+        self.connection_status_var.set(f"距离串口：{distance_status} | 光纤激光串口：{opto_status}")
 
     def log(self, message):
         timestamp = time.strftime("%H:%M:%S")
